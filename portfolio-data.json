@@ -5,19 +5,20 @@
   "cv": "uploads/portfolio-cv.pdf",
   "email": "vedant22@iiserb.ac.in",
   "city": "Bhopal, India",
-  "github": "",
-  "linkedin": "",
+  "github": "https://github.com/vedantkalkotwar",
+  "linkedin": "www.linkedin.com/in/vedant-ravindra-kalkotwar",
   "projects": [
     {
-      "title": "Transmon Qubit Dynamics & DNNs",
-      "category": "QuCIS Lab Internship",
-      "date": "May 2025 - Sep 2025",
+      "title": "Simulating and Optimizing Diamond Magnetometry Experimentation",
+      "category": "TCS research and innovation internship",
+      "date": "May 2026 - Nov 2026",
       "tools": [
-        "QuTip",
-        "TensorFlow",
+        "Optical Equations ",
+        "Simulation Framework",
+        "Experimental Framework",
         "Python"
       ],
-      "description": "Simulated transmon qubit dynamics to analyze quantum gate pulse sequences. Applied Deep Neural Networks (DNNs) to predict optimal gate parameters, enhancing quantum gate fidelity by integrating simulation and machine learning techniques.",
+      "description": "Worked on a simulation model of the nitrogen-vacancy center, a tiny defect in diamond with promising applications in quantum technology. My work involved modelling its spin behaviour and response to magnetic fields, microwaves and light, to explore its potential for quantum sensing.",
       "link": ""
     },
     {
