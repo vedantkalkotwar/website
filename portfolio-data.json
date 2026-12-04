@@ -1,0 +1,56 @@
+{
+  "intro": "Fifth-year BS-MS student at IISER Bhopal. My primary interest lies in quantum science and technology, with a focus on quantum information and computation.",
+  "about": "I am a fifth-year BS-MS student at IISER Bhopal with a background in both computational and experimental physics. My primary interest lies in quantum science and technology, with a focus on quantum information and computation.",
+  "photo": "",
+  "cv": "",
+  "email": "vedant22@iiserb.ac.in",
+  "city": "Bhopal, India",
+  "github": "",
+  "linkedin": "",
+  "projects": [
+    {
+      "title": "Transmon Qubit Dynamics & DNNs",
+      "category": "QuCIS Lab Internship",
+      "date": "May 2025 - Sep 2025",
+      "tools": ["QuTip", "TensorFlow", "Python"],
+      "description": "Simulated transmon qubit dynamics to analyze quantum gate pulse sequences. Applied Deep Neural Networks (DNNs) to predict optimal gate parameters, enhancing quantum gate fidelity by integrating simulation and machine learning techniques.",
+      "link": ""
+    },
+    {
+      "title": "Quantum Statistical Simulator",
+      "category": "Computational Physics",
+      "date": "2023",
+      "tools": ["Qiskit", "Python", "Monte Carlo"],
+      "description": "Implemented quantum circuits for Quantum Galton Boards, including unbiased, biased, and noisy quantum walks. Performed comparative statistical analysis between quantum and classical Monte Carlo simulations to evaluate quantum accuracy.",
+      "link": ""
+    },
+    {
+      "title": "Quantum Tunneling Simulation",
+      "category": "Personal Project",
+      "date": "2023",
+      "tools": ["Python", "NumPy", "Matplotlib"],
+      "description": "Developed a Python-based simulation solving the time-dependent Schrödinger equation using numerical methods. Visualized wave packet tunneling through potential barriers to understand quantum mechanical effects.",
+      "link": ""
+    }
+  ],
+  "credentials": [
+    {
+      "title": "WISER Summer School",
+      "org": "Women in Science, Engineering and Research",
+      "date": "June 2025",
+      "description": "Intensive program focusing on advanced topics in scientific research methodology and interdisciplinary collaboration."
+    },
+    {
+      "title": "Qiskit Global Summer School",
+      "org": "IBM Quantum",
+      "date": "July 2024",
+      "description": "Comprehensive two-week curriculum on quantum computing algorithms, VQE, and error correction using Qiskit SDK."
+    },
+    {
+      "title": "Quantum Computing",
+      "org": "NPTEL Online Certification",
+      "date": "Oct 2023",
+      "description": "Completed an 8-week advanced course covering quantum mechanics foundations, qubits, quantum gates, and quantum algorithms."
+    }
+  ]
+}

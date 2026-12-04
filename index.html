@@ -285,17 +285,31 @@
                 {title:'Quantum Computing',org:'NPTEL Online Certification',date:'Oct 2023',description:'Completed an 8-week advanced course covering quantum mechanics foundations, qubits, quantum gates, and quantum algorithms.'}
             ]
         };
-        const loadPortfolio = () => {
-            try {
-                const saved = JSON.parse(localStorage.getItem('vedant-portfolio') || '{}');
-                return {...defaultPortfolio, ...saved, email: saved.email || defaultPortfolio.email, city: saved.city || defaultPortfolio.city};
-            } catch { return defaultPortfolio; }
-        };
+        const loadPortfolio = () => defaultPortfolio;
 
         // --- Main App ---
         const App = () => {
-            const [portfolio] = useState(loadPortfolio);
+            const [portfolio, setPortfolio] = useState(loadPortfolio);
             const [activeSection, setActiveSection] = useState('home');
+
+            useEffect(() => {
+                const controller = new AbortController();
+                fetch(`portfolio-data.json?v=${Date.now()}`, { signal: controller.signal, cache: 'no-store' })
+                    .then((response) => {
+                        if (!response.ok) throw new Error('Portfolio data unavailable');
+                        return response.json();
+                    })
+                    .then((data) => setPortfolio({
+                        ...defaultPortfolio,
+                        ...data,
+                        email: data.email || defaultPortfolio.email,
+                        city: data.city || defaultPortfolio.city
+                    }))
+                    .catch((error) => {
+                        if (error.name !== 'AbortError') console.error('Could not load portfolio data.', error);
+                    });
+                return () => controller.abort();
+            }, []);
 
             useEffect(() => {
                 const handleScroll = () => {
@@ -479,8 +493,8 @@
                             </div>
 
                             <div className="flex gap-6 mt-8 md:mt-0">
-                            {portfolio.github && <a href={portfolio.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github className="text-slate-500 hover:text-white cursor-pointer transition-colors" /></a>}
-                            {portfolio.linkedin && <a href={portfolio.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="text-slate-500 hover:text-white cursor-pointer transition-colors" /></a>}
+                            {/^https?:\/\//i.test(portfolio.github || '') && <a href={portfolio.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github className="text-slate-500 hover:text-white cursor-pointer transition-colors" /></a>}
+                            {/^https?:\/\//i.test(portfolio.linkedin || '') && <a href={portfolio.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="text-slate-500 hover:text-white cursor-pointer transition-colors" /></a>}
                             <a href={`mailto:${portfolio.email}`} aria-label="Email">
                                 <Mail className="text-slate-500 hover:text-white cursor-pointer transition-colors" />
                             </a>
