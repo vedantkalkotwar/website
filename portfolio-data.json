@@ -1,8 +1,8 @@
 {
   "intro": "Fifth-year BS-MS student at IISER Bhopal. My primary interest lies in quantum science and technology, with a focus on quantum information and computation.",
   "about": "I am a fifth-year BS-MS student at IISER Bhopal with a background in both computational and experimental physics. My primary interest lies in quantum science and technology, with a focus on quantum information and computation.",
-  "photo": "",
-  "cv": "",
+  "photo": "uploads/portfolio-profile.jpg",
+  "cv": "uploads/portfolio-cv.pdf",
   "email": "vedant22@iiserb.ac.in",
   "city": "Bhopal, India",
   "github": "",
@@ -12,7 +12,11 @@
       "title": "Transmon Qubit Dynamics & DNNs",
       "category": "QuCIS Lab Internship",
       "date": "May 2025 - Sep 2025",
-      "tools": ["QuTip", "TensorFlow", "Python"],
+      "tools": [
+        "QuTip",
+        "TensorFlow",
+        "Python"
+      ],
       "description": "Simulated transmon qubit dynamics to analyze quantum gate pulse sequences. Applied Deep Neural Networks (DNNs) to predict optimal gate parameters, enhancing quantum gate fidelity by integrating simulation and machine learning techniques.",
       "link": ""
     },
@@ -20,7 +24,11 @@
       "title": "Quantum Statistical Simulator",
       "category": "Computational Physics",
       "date": "2023",
-      "tools": ["Qiskit", "Python", "Monte Carlo"],
+      "tools": [
+        "Qiskit",
+        "Python",
+        "Monte Carlo"
+      ],
       "description": "Implemented quantum circuits for Quantum Galton Boards, including unbiased, biased, and noisy quantum walks. Performed comparative statistical analysis between quantum and classical Monte Carlo simulations to evaluate quantum accuracy.",
       "link": ""
     },
@@ -28,7 +36,11 @@
       "title": "Quantum Tunneling Simulation",
       "category": "Personal Project",
       "date": "2023",
-      "tools": ["Python", "NumPy", "Matplotlib"],
+      "tools": [
+        "Python",
+        "NumPy",
+        "Matplotlib"
+      ],
       "description": "Developed a Python-based simulation solving the time-dependent Schrödinger equation using numerical methods. Visualized wave packet tunneling through potential barriers to understand quantum mechanical effects.",
       "link": ""
     }
