@@ -21,16 +21,28 @@
       "link": ""
     },
     {
+      "title": "Transmon Qubit Dynamics & DNNs",
+      "category": "QuCIS Lab Internship",
+      "date": "May 2025 - Sep 2025",
+      "tools": [
+        "QuTip",
+        "TensorFlow",
+        "Python"
+      ],
+      "description": "Simulated transmon qubit dynamics to analyze quantum gate pulse sequences. Applied Deep Neural Networks (DNNs) to predict optimal gate parameters, enhancing quantum gate fidelity by integrating simulation and machine learning techniques.",
+      "link": ""
+    },
+    {
       "title": "Quantum Statistical Simulator",
-      "category": "Computational Physics",
-      "date": "2023",
+      "category": "Washington Institute for STEM, Entrepreneurship and Research",
+      "date": "2024",
       "tools": [
         "Qiskit",
         "Python",
         "Monte Carlo"
       ],
       "description": "Implemented quantum circuits for Quantum Galton Boards, including unbiased, biased, and noisy quantum walks. Performed comparative statistical analysis between quantum and classical Monte Carlo simulations to evaluate quantum accuracy.",
-      "link": ""
+      "link": "https://github.com/vedantkalkotwar/Wiser-Project1-Quantum-Walks-and-Monte-Carlo"
     },
     {
       "title": "Quantum Tunneling Simulation",
@@ -42,13 +54,13 @@
         "Matplotlib"
       ],
       "description": "Developed a Python-based simulation solving the time-dependent Schrödinger equation using numerical methods. Visualized wave packet tunneling through potential barriers to understand quantum mechanical effects.",
-      "link": ""
+      "link": "https://github.com/vedantkalkotwar/Quantum-Simulation"
     }
   ],
   "credentials": [
     {
       "title": "WISER Summer School",
-      "org": "Women in Science, Engineering and Research",
+      "org": "Washington Institute for STEM, Entrepreneurship and Research",
       "date": "June 2025",
       "description": "Intensive program focusing on advanced topics in scientific research methodology and interdisciplinary collaboration."
     },
