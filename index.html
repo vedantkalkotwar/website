@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vedant Kalkotwar | Physics Portfolio</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Babel for handling React JSX in the browser -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
@@ -35,7 +35,7 @@
             background-color: rgba(6, 182, 212, 0.3);
             color: #cffafe;
         }
-        
+
         /* Smooth Scrolling */
         html {
             scroll-behavior: smooth;
@@ -50,9 +50,9 @@
         // Import React and dependencies directly from CDN
         import React, { useState, useEffect, useRef } from 'https://esm.sh/react@18.2.0';
         import { createRoot } from 'https://esm.sh/react-dom@18.2.0/client';
-        import { 
-            BookOpen, User, FileText, Mail, Github, Linkedin, Twitter, 
-            Activity, Terminal, ArrowRight, Database, ExternalLink, Award 
+        import {
+            BookOpen, User, FileText, Mail, Github, Linkedin, Twitter,
+            Activity, Terminal, ArrowRight, Database, ExternalLink, Award
         } from 'https://esm.sh/lucide-react@0.263.1';
 
         // --- Physics Background: Wave Packets ---
@@ -65,7 +65,7 @@
                 let animationFrameId;
                 let packets = [];
                 let frame = 0;
-                
+
                 const resize = () => {
                     canvas.width = window.innerWidth;
                     canvas.height = window.innerHeight;
@@ -73,17 +73,17 @@
                 window.addEventListener('resize', resize);
                 resize();
 
-                const lineSpacing = 60; 
-                
+                const lineSpacing = 60;
+
                 const createPacket = (numLines) => ({
                     lineIndex: Math.floor(Math.random() * numLines),
-                    x: -200, 
-                    speed: 2 + Math.random() * 2, 
-                    width: 40 + Math.random() * 40, 
+                    x: -200,
+                    speed: 2 + Math.random() * 2,
+                    width: 40 + Math.random() * 40,
                     amplitude: 20 + Math.random() * 30,
-                    frequency: 0.05 + Math.random() * 0.05, 
-                    phaseSpeed: 0.1 + Math.random() * 0.1, 
-                    hue: Math.random() > 0.5 ? 180 : 280 
+                    frequency: 0.05 + Math.random() * 0.05,
+                    phaseSpeed: 0.1 + Math.random() * 0.1,
+                    hue: Math.random() > 0.5 ? 180 : 280
                 });
 
                 const draw = () => {
@@ -104,7 +104,7 @@
                         const activePackets = packets.filter(p => p.lineIndex === i);
 
                         ctx.beginPath();
-                        
+
                         if (activePackets.length === 0) {
                         ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
                         ctx.lineWidth = 1;
@@ -147,8 +147,8 @@
             return (
                 <div className="fixed inset-0 z-0 pointer-events-none">
                     <canvas ref={canvasRef} className="absolute inset-0" />
-                    <div 
-                        className="absolute inset-0 opacity-[0.03]" 
+                    <div
+                        className="absolute inset-0 opacity-[0.03]"
                         style={{
                         backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
                         backgroundSize: '40px 40px'
@@ -164,7 +164,7 @@
                 { id: 'home', label: 'MAIN', icon: <Activity size={20} /> },
                 { id: 'research', label: 'RSCH', icon: <Database size={20} /> },
                 { id: 'about', label: 'DATA', icon: <User size={20} /> },
-                { id: 'certifications', label: 'CERT', icon: <Award size={20} /> }, 
+                { id: 'certifications', label: 'CERT', icon: <Award size={20} /> },
                 { id: 'cv', label: 'CV', icon: <FileText size={20} /> },
                 { id: 'contact', label: 'MAIL', icon: <Mail size={20} /> },
             ];
@@ -181,8 +181,8 @@
                             <button
                             onClick={() => scrollToSection(item.id)}
                             className={`relative p-3 rounded-md transition-all duration-500 ease-out hover:bg-white/5 border-l-2 ${
-                                activeSection === item.id 
-                                ? 'text-cyan-400 bg-cyan-900/20 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.15)]' 
+                                activeSection === item.id
+                                ? 'text-cyan-400 bg-cyan-900/20 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.15)]'
                                 : 'text-slate-500 border-transparent hover:text-slate-300'
                             }`}
                             >
@@ -195,10 +195,6 @@
                         ))}
                     </div>
 
-                    <div className="flex flex-col gap-4 text-slate-600">
-                        <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-slate-600 to-transparent mx-auto"></div>
-                        <span className="text-[10px] font-mono writing-vertical opacity-50 tracking-widest">v.2.1.0</span>
-                    </div>
                 </div>
             );
         };
@@ -210,11 +206,12 @@
         );
 
         // --- Research Module ---
-        const ResearchModule = ({ title, category, tools, description, date }) => {
+        const ResearchModule = ({ title, category, tools, description, date, link }) => {
             const [isOpen, setIsOpen] = useState(false);
+            const safeLink = /^https?:\/\//i.test(link || '');
 
             return (
-                <div 
+                <div
                 className="group border-b border-white/10 hover:bg-white/5 transition-colors cursor-pointer"
                 onClick={() => setIsOpen(!isOpen)}
                 >
@@ -224,7 +221,7 @@
                     <div>
                         <TechText className="text-slate-500 block mb-1">{category} // {date}</TechText>
                         <h3 className="text-xl md:text-2xl font-bold text-slate-200 group-hover:text-cyan-300 transition-colors">
-                        {title}
+                        {safeLink ? <a href={link} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>{title} <ExternalLink size={16} className="inline-block align-middle" /></a> : title}
                         </h3>
                     </div>
                     </div>
@@ -239,7 +236,7 @@
                     <ArrowRight className={`text-slate-500 transition-transform duration-300 ${isOpen ? 'rotate-90 text-cyan-400' : ''}`} />
                     </div>
                 </div>
-                
+
                 <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
                     <div className="p-6 pt-0 pl-12 max-w-3xl">
                     <p className="text-slate-400 leading-relaxed font-light border-l border-cyan-500/30 pl-4">
@@ -272,8 +269,32 @@
             </div>
         );
 
+        // --- Portfolio content (editable from the private admin page) ---
+        const defaultPortfolio = {
+            intro: 'Fifth-year BS-MS student at IISER Bhopal. My primary interest lies in quantum science and technology, with a focus on quantum information and computation.',
+            about: 'I am a fifth-year BS-MS student at IISER Bhopal with a background in both computational and experimental physics. My primary interest lies in quantum science and technology, with a focus on quantum information and computation.',
+            photo: '', cv: '', email: 'vedant22@iiserb.ac.in', city: 'Bhopal, India', github: '', linkedin: '',
+            projects: [
+                {title:'Transmon Qubit Dynamics & DNNs',category:'QuCIS Lab Internship',date:'May 2025 - Sep 2025',tools:['QuTip','TensorFlow','Python'],description:'Simulated transmon qubit dynamics to analyze quantum gate pulse sequences. Applied Deep Neural Networks (DNNs) to predict optimal gate parameters, enhancing quantum gate fidelity by integrating simulation and machine learning techniques.',link:''},
+                {title:'Quantum Statistical Simulator',category:'Computational Physics',date:'2023',tools:['Qiskit','Python','Monte Carlo'],description:'Implemented quantum circuits for Quantum Galton Boards, including unbiased, biased, and noisy quantum walks. Performed comparative statistical analysis between quantum and classical Monte Carlo simulations to evaluate quantum accuracy.',link:''},
+                {title:'Quantum Tunneling Simulation',category:'Personal Project',date:'2023',tools:['Python','NumPy','Matplotlib'],description:'Developed a Python-based simulation solving the time-dependent Schrödinger equation using numerical methods. Visualized wave packet tunneling through potential barriers to understand quantum mechanical effects.',link:''}
+            ],
+            credentials: [
+                {title:'WISER Summer School',org:'Women in Science, Engineering and Research',date:'June 2025',description:'Intensive program focusing on advanced topics in scientific research methodology and interdisciplinary collaboration.'},
+                {title:'Qiskit Global Summer School',org:'IBM Quantum',date:'July 2024',description:'Comprehensive two-week curriculum on quantum computing algorithms, VQE, and error correction using Qiskit SDK.'},
+                {title:'Quantum Computing',org:'NPTEL Online Certification',date:'Oct 2023',description:'Completed an 8-week advanced course covering quantum mechanics foundations, qubits, quantum gates, and quantum algorithms.'}
+            ]
+        };
+        const loadPortfolio = () => {
+            try {
+                const saved = JSON.parse(localStorage.getItem('vedant-portfolio') || '{}');
+                return {...defaultPortfolio, ...saved, email: saved.email || defaultPortfolio.email, city: saved.city || defaultPortfolio.city};
+            } catch { return defaultPortfolio; }
+        };
+
         // --- Main App ---
         const App = () => {
+            const [portfolio] = useState(loadPortfolio);
             const [activeSection, setActiveSection] = useState('home');
 
             useEffect(() => {
@@ -304,7 +325,7 @@
             };
 
             return (
-                <div className="min-h-screen">      
+                <div className="min-h-screen">
                     <WavePacketBackground />
                     <Sidebar activeSection={activeSection} scrollToSection={scrollToSection} />
 
@@ -320,12 +341,12 @@
                     </div>
 
                     <main className="md:pl-20 relative z-10 pb-32">
-                        
+
                         {/* Hero Section */}
                         <section id="home" className="min-h-[85vh] flex flex-col justify-center px-6 md:px-20 max-w-7xl mx-auto pt-20 md:pt-0">
                         <div className="border-l border-white/10 pl-8 md:pl-12 relative">
                             <div className="absolute -left-[1px] top-0 h-20 w-[1px] bg-cyan-500"></div>
-                            
+
                             <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-none mb-6 mix-blend-difference">
                             VEDANT<br/>
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 opacity-90">KALKOTWAR</span>
@@ -333,8 +354,8 @@
 
                             <div className="max-w-2xl mt-8">
                             <p className="text-xl md:text-2xl text-slate-400 font-light leading-relaxed">
-                                Fourth-year BS-MS student at <span className="text-white font-medium">IISER Bhopal</span>.
-                                My primary interest lies in <span className="text-cyan-400">quantum science and technology</span>, with a focus on <span className="text-purple-400">quantum information and computation</span>.
+                                {portfolio.intro}
+
                             </p>
                             </div>
                         </div>
@@ -350,54 +371,26 @@
                         </div>
 
                         <div className="space-y-1">
-                            <ResearchModule 
-                            title="Transmon Qubit Dynamics & DNNs"
-                            category="QuCIS Lab Internship"
-                            date="May 2025 - Sep 2025"
-                            tools={['QuTip', 'TensorFlow', 'Python']}
-                            description="Simulated transmon qubit dynamics to analyze quantum gate pulse sequences. Applied Deep Neural Networks (DNNs) to predict optimal gate parameters, enhancing quantum gate fidelity by integrating simulation and machine learning techniques."
-                            />
-                            <ResearchModule 
-                            title="Quantum Statistical Simulator"
-                            category="Computational Physics"
-                            date="2023"
-                            tools={['Qiskit', 'Python', 'Monte Carlo']}
-                            description="Implemented quantum circuits for Quantum Galton Boards, including unbiased, biased, and noisy quantum walks. Performed comparative statistical analysis between quantum and classical Monte Carlo simulations to evaluate quantum accuracy."
-                            />
-                            <ResearchModule 
-                            title="Quantum Tunneling Simulation"
-                            category="Personal Project"
-                            date="2023"
-                            tools={['Python', 'NumPy', 'Matplotlib']}
-                            description="Developed a Python-based simulation solving the time-dependent Schrödinger equation using numerical methods. Visualized wave packet tunneling through potential barriers to understand quantum mechanical effects."
-                            />
+                            {portfolio.projects.map((project, index) => <ResearchModule key={index} {...project} />)}
                         </div>
                         </section>
 
                         {/* About / Data Bank */}
                         <section id="about" className="py-20 px-6 md:px-20 max-w-7xl mx-auto">
                         <div className="grid md:grid-cols-12 gap-12">
-                            
+
                             <div className="md:col-span-5 space-y-8">
                             <div className="relative aspect-[4/5] border border-white/10 bg-slate-900/50 p-2">
                                 <div className="w-full h-full bg-gradient-to-br from-slate-800 to-black flex items-center justify-center relative overflow-hidden group">
                                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
-                                <User size={64} className="text-slate-600 group-hover:text-cyan-400 transition-colors" />
-                                
-                                <div className="absolute bottom-4 left-4 font-mono text-xs text-cyan-500">
-                                    ID: 22363<br/>
-                                    LOC: IISERB
-                                </div>
+                                {portfolio.photo ? <img src={portfolio.photo} alt="Profile" className="absolute inset-0 w-full h-full object-cover" /> : <User size={64} className="text-slate-600 group-hover:text-cyan-400 transition-colors" />}
+
                                 </div>
                                 <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-cyan-500"></div>
                                 <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-cyan-500"></div>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="bg-white/5 p-4 border-l-2 border-purple-500">
-                                <div className="text-2xl font-bold text-white">7.08</div>
-                                <TechText className="text-slate-500">Cum. CPI</TechText>
-                                </div>
+                            <div>
                                 <div className="bg-white/5 p-4 border-l-2 border-cyan-500">
                                 <div className="text-2xl font-bold text-white">BS-MS</div>
                                 <TechText className="text-slate-500">Physics</TechText>
@@ -413,7 +406,7 @@
                                 </h2>
                                 <div className="prose prose-invert prose-lg text-slate-400 font-light">
                                 <p>
-                                    I am a fourth-year BS-MS student at IISER Bhopal with a background in both computational and experimental physics. This duality enables me to approach problems from multiple perspectives.
+                                    {portfolio.about}
                                 </p>
                                 <p>
                                     My primary interest lies in <strong>quantum science and technology</strong>, with a focus on <strong>quantum information and computation</strong>. And I aspire to pursue further studies and contribute to advancements in this field.
@@ -443,33 +436,16 @@
                             <TechText className="text-purple-500 mt-2 block">Summer Schools & Certifications</TechText>
                             </div>
                         </div>
-                        
+
                         {/* Horizontal Scroll Container */}
                         <div className="flex gap-4 overflow-x-auto pb-6 snap-x custom-scrollbar">
-                            <CertificationModule 
-                            title="WISER Summer School"
-                            org="Women in Science, Engineering and Research"
-                            date="June 2025"
-                            description="Intensive program focusing on advanced topics in scientific research methodology and interdisciplinary collaboration."
-                            />
-                            <CertificationModule 
-                            title="Qiskit Global Summer School"
-                            org="IBM Quantum"
-                            date="July 2024"
-                            description="Comprehensive two-week curriculum on quantum computing algorithms, VQE, and error correction using Qiskit SDK."
-                            />
-                            <CertificationModule 
-                            title="Quantum Computing"
-                            org="NPTEL Online Certification"
-                            date="Oct 2023"
-                            description="Completed an 8-week advanced course covering quantum mechanics foundations, qubits, quantum gates, and quantum algorithms."
-                            />
+                            {portfolio.credentials.map((item, index) => <CertificationModule key={index} {...item} />)}
                         </div>
                         </section>
 
                         {/* CV & Contact Split */}
                         <section className="grid md:grid-cols-2 min-h-[80vh] items-center">
-                        
+
                         <div id="cv" className="bg-white/5 border-r border-white/10 p-6 md:p-20 flex flex-col justify-between hover:bg-white/10 transition-colors group h-full">
                             <div>
                             <Terminal size={32} className="text-slate-500 mb-6 group-hover:text-cyan-400 transition-colors" />
@@ -478,14 +454,14 @@
                                 Detailed academic history, publications, and coursework. Formatted for print and digital archival.
                             </p>
                             </div>
-                            <button className="self-start px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-black font-bold font-mono text-sm flex items-center gap-2 mt-8">
+                            <a href={portfolio.cv || "#"} download={portfolio.cv ? "Vedant_Kalkotwar_CV.pdf" : undefined} className="self-start px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-black font-bold font-mono text-sm flex items-center gap-2 mt-8">
                             DOWNLOAD_PDF <FileText size={16} />
-                            </button>
+                            </a>
                         </div>
 
                         <div id="contact" className="p-6 md:p-20 flex flex-col justify-between relative overflow-hidden h-full">
                             <div className="absolute inset-0 bg-gradient-to-br from-cyan-900/20 to-purple-900/20 -z-10"></div>
-                            
+
                             <div>
                             <Mail size={32} className="text-slate-500 mb-6" />
                             <h2 className="text-3xl font-bold text-white mb-4">Initiate Comms</h2>
@@ -494,18 +470,18 @@
                             </p>
                             <div className="space-y-4 font-mono text-sm">
                                 <div className="flex items-center gap-3 text-slate-300">
-                                <span className="text-cyan-500">::</span> vedant22@iiserb.ac.in
+                                <span className="text-cyan-500">::</span> <a className="hover:text-cyan-300" href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-300">
-                                <span className="text-cyan-500">::</span> Bhopal, India
+                                <span className="text-cyan-500">::</span> {portfolio.city}
                                 </div>
                             </div>
                             </div>
 
                             <div className="flex gap-6 mt-8 md:mt-0">
-                            <Github className="text-slate-500 hover:text-white cursor-pointer transition-colors" />
-                            <Linkedin className="text-slate-500 hover:text-white cursor-pointer transition-colors" />
-                            <a href="mailto:vedant22@iiserb.ac.in">
+                            {portfolio.github && <a href={portfolio.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github className="text-slate-500 hover:text-white cursor-pointer transition-colors" /></a>}
+                            {portfolio.linkedin && <a href={portfolio.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="text-slate-500 hover:text-white cursor-pointer transition-colors" /></a>}
+                            <a href={`mailto:${portfolio.email}`} aria-label="Email">
                                 <Mail className="text-slate-500 hover:text-white cursor-pointer transition-colors" />
                             </a>
                             </div>
